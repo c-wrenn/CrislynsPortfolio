@@ -1,0 +1,55 @@
+
+.hero {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 40px 8%;
+  width: 100%;
+}
+
+.hero-content {
+ text-align: right;
+ max-width: 1000px;
+ color: #00401A;
+}
+
+
+
+.hero h1 {
+  font-size: 4rem;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.hero-intro {
+  max-width: 1000px;
+  text-align: center;
+  font-weight: 700;
+}
+
+
+
+
+
+.contact-info {
+ width: 100%;
+
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ position: absolute;
+ bottom: 30px;
+ left: 0;
+
+  padding: 0 8%;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+

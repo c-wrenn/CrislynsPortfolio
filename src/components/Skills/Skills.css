@@ -1,0 +1,76 @@
+
+/* Skills Section */
+.skills {
+  width: 100%;
+  min-height: 60vh;
+  padding: 100px clamp(24px, 8vw, 120px);
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  background-color: var(--bg);
+}
+
+/* Skills Heading */
+.skills h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: #00401A;
+  margin-bottom: 15px;
+}
+
+/* Skills Description */
+.skills p {
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 45px;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+/* Skills Icons Container */
+.skills > div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Skills Icons */
+.skills img {
+  display: block;
+  width: 100%;
+  max-width: 850px;
+  height: auto;
+  transition: transform 0.3s ease;
+}
+
+.skills img:hover {
+  transform: scale(1.03);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 650px) {
+  .skills {
+    padding: 70px 24px;
+  }
+
+  .skills h1 {
+    margin-bottom: 10px;
+  }
+
+  .skills p {
+    font-size: 1rem;
+    margin-bottom: 30px;
+  }
+
+  .skills img {
+    max-width: 100%;
+  }
+}
+ 
