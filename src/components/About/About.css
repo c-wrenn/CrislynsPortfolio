@@ -1,0 +1,16 @@
+
+
+.abt-me-header {
+   margin-bottom: 30px;
+}
+
+
+.aboutme-p p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #00401A;
+    padding: 50px;
+    padding-left: 80px;
+    padding-right: 80px;
+}

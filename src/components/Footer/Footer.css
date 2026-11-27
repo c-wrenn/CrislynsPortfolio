@@ -4,13 +4,12 @@
   align-items: center;
   padding: 5rem 2rem;
   margin-top: 4rem;
-  border-top: 1px solid #8b2020;
-  background-color: #f8f8f8;
+  background-color: #00401A;
 }
 
 .footer p {
   margin: 0;
-
+  color: #C3B091;
 }
 
 .footer-links {
@@ -19,7 +18,7 @@
 }
 
 .footer-links a {
-  color: pink;
+  color: #C3B091;
   text-decoration: none;
   transition: color 0.2s ease;
 }

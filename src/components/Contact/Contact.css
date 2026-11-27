@@ -1,0 +1,43 @@
+
+.contact-label {
+    color: #00401A;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 35px;
+    font-size: 35px;
+    padding-bottom: 25px;
+
+}
+
+.email-link {
+    justify-content: center;
+    display: flex;
+}
+
+.contact-links {
+    color:#00401A;
+    justify-content: center;
+    display: flex;
+}
+
+.closing {
+    color: #00401A;
+    font-size: 25px;
+    margin-left: 60px;
+    margin-right: 60px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+
+}
+
+a {
+    color: #00401A;
+    font-size: 25px;
+    padding: 50px;
+}
+
+a img {
+    padding-right: 15px;
+}

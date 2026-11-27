@@ -8,27 +8,36 @@ function Contact() {
         <p className="contact-label">LET'S CONNECT</p>
 
         <h2>
-          Have a project or opportunity in mind?
+          Have a Project or Opportunity in Mind?
           Let's talk.
         </h2>
 
-        <p>
-          I'm always interested in connecting with people,
-          exploring new opportunities, and working on
-          interesting projects. Feel free to reach out!
+        <p className="closing">
+          I'm always looking to expand my network,
+          take on new challenges, and contribute
+          to meaningful projects. Let's connect and
+          see what we can create together.
         </p>
 
-        <div className="contact-links">
 
-          <a href="mailto:wrencrislyn@gmail.com.com">
-            Email Me ↗
-          </a>
+
+
+        <div className="email-link">
+            <a href="mailto:wrencrislyn@gmail.com">
+            wrencrislyn@gmail.com ↗
+            </a>
+        </div>
+
+
+
+        <div className="contact-links">
 
           <a
             href="https://github.com/c-wrenn"
             target="_blank"
             rel="noopener noreferrer"
           >
+            <img src="https://skillicons.dev/icons?i=github" alt="Github" />
             GitHub ↗
           </a>
 
@@ -37,6 +46,7 @@ function Contact() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn" />
             LinkedIn ↗
           </a>
 

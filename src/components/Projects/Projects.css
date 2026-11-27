@@ -59,7 +59,7 @@
 
 /* Project Links */
 .project-card p {
-  color: var(--muted);
+  color: #00401A;
   font-size: 0.95rem;
   font-weight: 500;
 }
@@ -76,11 +76,11 @@
 }
 
 .project-card:hover p {
-  color: var(--text);
+  color: #C3B091;
 }
 
 .project-card:hover h3 {
-  color: #ffffff
+  color: #C3B091;
 }
 
 /* Mobile Layout */

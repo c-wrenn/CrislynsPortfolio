@@ -2,6 +2,7 @@
 .hero {
   min-height: 85vh;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: flex-start;
   padding: 40px 8%;
@@ -17,9 +18,12 @@
 
 
 .hero h1 {
-  font-size: 4rem;
+  font-size: 8rem;
   text-align: left;
   margin-bottom: 20px;
+  line-height: 7rem;
+  font-family: 'Bebas Neue', sans-serif;
+
 }
 
 .hero p {
@@ -29,7 +33,6 @@
 
 .hero-intro {
   max-width: 1000px;
-  text-align: center;
   font-weight: 700;
 }
 
