@@ -10,16 +10,18 @@ function Hero() {
 </div>
   <div className="hero-content">
 
-      <p>Software Developer</p>
+      <p>SOFTWARE DEVELOPER</p>
 
       <h2>Building things through code and creativity.</h2>
 
       <p>
-       A computer science student interested
-        in technology and software development. p1 of hero statement
+        I am a computer science student with a certificate from Southern
+        Methodist University, building full React projects from the ground up.
+        I enjoy turning ideas into clean, usable web apps. I am pursuing my B.S
+        in Computer Science at the University of Texas at Dallas.
       </p>
 
-      <a href="#projects">Explore my work possibly add a scroll down when they click this option→</a>
+      <a href="#projects">Explore my work →</a>
     
 
 
@@ -36,7 +38,7 @@ function Hero() {
 
      <div>
       <span>LinkedIn</span>
-      <p> *****8</p>
+      <p> @crislynwren</p>
      </div>
         
         

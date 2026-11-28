@@ -15,6 +15,11 @@
  color: #00401A;
 }
 
+.hero-content p {
+  margin-bottom: 20px;
+  margin-left: 40px;
+}
+
 
 
 .hero h1 {
