@@ -2,14 +2,11 @@
 // import Navbar from "./components/Navbar/Navbar";
 
 import { useEffect, useState } from "react";
-import "./CardSage.css";
+import "./Cardsage.css";
 import Navbar from "../Navbar/Navbar";
 import Footer from "../Footer/Footer";
 
-// When you have screenshots, put them in src/assets and import them:
-//   import home from "./assets/cybermart-home.png";
-// then add them here:
-//   { src: home, alt: "CyberMart home page", caption: "Home page" }
+
 const screenshots = [];
 
 const technologies = ["React", "JavaScript", "Vite", "Props", "Components", "CSS"];
