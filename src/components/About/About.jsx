@@ -2,7 +2,7 @@ import "./About.css";
 
 function About() {
   return (
-<section>
+<section id="about">
 
   <div className="abt-me-header">
     <h1>A Little About Me.</h1>
