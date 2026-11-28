@@ -1,0 +1,311 @@
+.jate {
+  --j-bg: #C3B091;
+  --j-surface: #C3B091;
+  --j-border: #263041;
+  --j-text: #00401A;
+  --j-muted: #3f5e4a;
+  --j-accent: #2e6b3f;
+  --j-radius: 12px;
+  --j-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100vh;
+  width: 100%;
+  background: var(--j-bg);
+  color: var(--j-text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+  text-align: left;
+}
+
+.jate *,
+.jate *::before,
+.jate *::after {
+  box-sizing: border-box;
+}
+
+.j-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 5rem;
+}
+
+/* ---------- Header ---------- */
+
+.j-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: var(--j-muted);
+  text-decoration: none;
+  transition: color 0.2s, transform 0.25s var(--j-ease);
+}
+.j-back:hover {
+  color: var(--j-accent);
+  transform: translateX(-4px);
+}
+
+.j-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.jate h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--j-text);
+}
+
+.j-github img {
+  display: block;
+  height: 44px;
+  width: 44px;
+  border-radius: 10px;
+  transition: transform 0.25s var(--j-ease);
+}
+.j-github:hover img,
+.j-github:focus-visible img {
+  transform: translateY(-3px) rotate(-6deg);
+}
+
+.j-summary {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  color: var(--j-muted);
+}
+
+.j-section {
+  margin-top: 3rem;
+}
+
+.jate h2 {
+  margin: 0 0 1rem;
+  font-size: 1.4rem;
+  color: var(--j-text);
+}
+
+/* ---------- Tech tags ---------- */
+
+.j-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.j-tech li {
+  padding: 0.35rem 0.9rem;
+  background: var(--j-surface);
+  border: 1px solid var(--j-border);
+  border-radius: 999px;
+  font-size: 0.92rem;
+  transition: border-color 0.2s, color 0.2s;
+}
+.j-tech li:hover {
+  border-color: var(--j-accent);
+  color: var(--j-accent);
+}
+
+/* ==========================================================
+   SCREENSHOT GALLERY
+   ========================================================== */
+
+.j-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.j-thumb,
+.j-placeholder {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--j-radius);
+  overflow: hidden;
+}
+
+/* Placeholder tiles until real screenshots are added */
+.j-placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--j-surface);
+  border: 1px dashed var(--j-border);
+  color: var(--j-muted);
+  font-size: 0.95rem;
+}
+
+.j-thumb {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--j-border);
+  background: var(--j-surface);
+  cursor: zoom-in;
+  font: inherit;
+  transition: border-color 0.3s, box-shadow 0.4s var(--j-ease);
+}
+
+.j-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.7s var(--j-ease), filter 0.4s;
+}
+
+.j-thumb:hover,
+.j-thumb:focus-visible {
+  border-color: var(--j-accent);
+  box-shadow: 0 0 0 1px var(--j-accent), 0 10px 30px rgba(61, 220, 255, 0.15);
+}
+.j-thumb:hover img,
+.j-thumb:focus-visible img {
+  transform: scale(1.07);
+  filter: brightness(0.8);
+}
+
+.j-thumb-label {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.2rem 0.75rem;
+  background: var(--j-accent);
+  color: #04141a;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.3s, transform 0.3s var(--j-ease);
+}
+.j-thumb:hover .j-thumb-label,
+.j-thumb:focus-visible .j-thumb-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fade in as tiles scroll into view (supported browsers only) */
+@supports (animation-timeline: view()) {
+  .j-thumb,
+  .j-placeholder {
+    animation: cs-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+}
+
+@keyframes j-reveal {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================
+   LIGHTBOX
+   ========================================================== */
+
+.j-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 3.5rem 4rem;
+  background: rgba(4, 8, 14, 0.92);
+  cursor: zoom-out;
+  animation: cm-fade 0.3s ease both;
+}
+
+.j-lightbox figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: default;
+  animation: cm-pop 0.45s var(--j-ease) both;
+}
+
+.j-lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 9rem);
+  border-radius: var(--j-radius);
+  border: 1px solid var(--j-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.j-lightbox figcaption {
+  color: var(--j-muted);
+  font-size: 0.95rem;
+}
+
+.j-nav,
+.j-close {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  background: var(--j-surface);
+  color: var(--j-text);
+  border: 1px solid var(--j-border);
+  border-radius: 50%;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--j-ease);
+}
+.j-nav:hover,
+.j-close:hover {
+  background: var(--j-accent);
+  color: #04141a;
+}
+
+.j-prev { left: 1rem; top: 50%; transform: translateY(-50%); }
+.j-next { right: 1rem; top: 50%; transform: translateY(-50%); }
+.j-prev:hover { transform: translateY(-50%) translateX(-3px); }
+.j-next:hover { transform: translateY(-50%) translateX(3px); }
+
+.j-close { top: 1rem; right: 1rem; }
+
+@keyframes j-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes j-pop {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Accessibility & responsiveness ---------- */
+
+.jate a:focus-visible,
+.jate button:focus-visible {
+  outline: 3px solid var(--j-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .j-wrap { padding-top: 2rem; }
+  .j-gallery { grid-template-columns: 1fr; }
+  .j-lightbox { padding: 4rem 1rem; }
+  .j-prev { left: 0.5rem; top: auto; bottom: 1rem; transform: none; }
+  .j-next { right: 0.5rem; top: auto; bottom: 1rem; transform: none; }
+  .j-prev:hover, .j-next:hover { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jate *,
+  .jate *::before,
+  .jate *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
